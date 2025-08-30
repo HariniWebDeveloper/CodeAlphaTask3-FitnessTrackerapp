@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: #2e8b57;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .tracker-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .stat {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 30%;
+        }
+
+        .stat h2 {
+            font-size: 1.6rem;
+            color: #2e8b57;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .stat-sub {
+            font-size: 1rem;
+            color: #777;
+        }
+
+        .activity {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .activity h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .input-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .input-container input {
+            padding: 10px;
+            margin: 10px;
+            font-size: 1rem;
+            width: 200px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .input-container button {
+            background-color: #2e8b57;
+            color: white;
+            font-size: 1.2rem;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .input-container button:hover {
+            background-color: #238b4e;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Fitness Tracker</h1>
+            <p>Your daily health and fitness progress</p>
+        </header>
+
+        <div class="tracker-stats">
+            <div class="stat">
+                <h2>Steps</h2>
+                <p class="stat-value" id="steps-count">0</p>
+                <p class="stat-sub">Steps today</p>
+            </div>
+            <div class="stat">
+                <h2>Calories Burned</h2>
+                <p class="stat-value" id="calories-count">0</p>
+                <p class="stat-sub">Calories burned today</p>
+            </div>
+            <div class="stat">
+                <h2>Exercise Time</h2>
+                <p class="stat-value" id="exercise-time">0</p>
+                <p class="stat-sub">Exercise today (in minutes)</p>
+            </div>
+        </div>
+
+        <div class="activity">
+            <h2>Enter Today's Activity</h2>
+            <div class="input-container">
+                <input type="number" id="steps-input" placeholder="Steps" />
+                <input type="number" id="calories-input" placeholder="Calories Burned" />
+                <input type="number" id="exercise-input" placeholder="Exercise Time (minutes)" />
+                <button id="save-activity">Save Activity</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Fitness Tracker</p>
+        </footer>
+    </div>
+
+    <script>
+        // Function to load data from localStorage
+        function loadData() {
+            const steps = localStorage.getItem('steps') || 0;
+            const calories = localStorage.getItem('calories') || 0;
+            const exercise = localStorage.getItem('exercise') || 0;
+
+            document.getElementById('steps-count').innerText = steps;
+            document.getElementById('calories-count').innerText = calories;
+            document.getElementById('exercise-time').innerText = exercise;
+        }
+
+        // Function to save activity data to localStorage
+        function saveData() {
+            const steps = document.getElementById('steps-input').value;
+            const calories = document.getElementById('calories-input').value;
+            const exercise = document.getElementById('exercise-input').value;
+
+            // Validate inputs
+            if (!steps || !calories || !exercise) {
+                alert("Please fill out all fields.");
+                return;
+            }
+
+            // Save values to localStorage
+            localStorage.setItem('steps', steps);
+            localStorage.setItem('calories', calories);
+            localStorage.setItem('exercise', exercise);
+
+            // Update displayed stats
+            loadData();
+
+            // Clear input fields
+            document.getElementById('steps-input').value = '';
+            document.getElementById('calories-input').value = '';
+            document.getElementById('exercise-input').value = '';
+        }
+
+        // Event listener for the save button
+        document.getElementById('save-activity').addEventListener('click', saveData);
+
+        // Load data when the page loads
+        window.onload = loadData;
+    </script>
+    
+</body>
+</html>
